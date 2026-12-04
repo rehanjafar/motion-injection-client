@@ -1,6 +1,6 @@
 # Mobile Ghost
 
-Native, iPhone-only location simulation inspired by [Ghost Transit](https://github.com/rehanjafar/ghost-transit). Version **0.5.0 — editable schedules and random departure windows**.
+Native, iPhone-only location simulation inspired by [Ghost Transit](https://github.com/rehanjafar/ghost-transit). This checkout declares version **0.7.0** in the Xcode project; a version number is not a device-validation result.
 
 Runs on the iPhone after initial setup; no always-connected Mac backend. **Developer Mode alone is not sufficient:** this implementation requires a device pairing file, LocalDevVPN, a mounted developer image, and a sideloaded/development-signed installation. Target device: **iPhone on iOS 26.5**. Deployment minimum is iOS 17.4; physical compatibility has not yet been verified for Mobile Ghost.
 
@@ -47,7 +47,7 @@ Core checks (macOS with Swift installed):
 ./scripts/test-core.sh
 ```
 
-The downloaded idevice static library is for physical iOS devices; this project does not claim Simulator support. Build validation used Xcode 27.1 and its iOS SDK, with a deployment minimum below iOS 26.5.
+The downloaded idevice static library is for physical iOS devices. The simulator preview is UI-only and cannot exercise that library against a phone. [Earlier build results](docs/VALIDATION.md) used Xcode 27.1 and do not verify this checkout or device operation.
 
 ## Behavior and limitations
 
@@ -60,7 +60,7 @@ The downloaded idevice static library is for physical iOS devices; this project 
 - Scheduled routes survive app restarts but restart disarmed. Re-arm explicitly after relaunch. Running routes become Interrupted; past departures become Missed. Restore disarms departures without deleting them. Manual location changes preserve pending schedules. A running or paused journey blocks another departure; a departure more than 60 seconds late is marked Missed, never replayed. Speed changes can extend a running route beyond its original estimated arrival and cause a later departure to be missed.
 - Restore is explicit. After a restart, the app may briefly reapply the last stored point to reopen a developer session before clearing it. Errors leave the recovery record intact.
 - Accepted commands do not establish what other apps display. Apps can detect software-simulated locations.
-- This release is **not feature-complete with Ghost Transit**: mapped bus-service geometry/directions, GPX import/export, notifications and recurring schedules are not implemented. Bus mode uses automobile roads between selected stops; it is not a transit itinerary or bus-lane router.
+- This release is **not feature-complete with Ghost Transit**: mapped bus-service geometry/directions and GPX import/export are not implemented. Weekly repeats and local movement notifications are implemented; see the [usage and timing limits](docs/RECURRING-0.4.0.md). Bus mode uses automobile roads between selected stops; it is not a transit itinerary or bus-lane router.
 - There is no App Store/TestFlight distribution or claim of support for every recent iOS release. Device pairing and VPN behavior can change across iOS versions.
 
 ## Privacy

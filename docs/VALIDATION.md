@@ -1,6 +1,8 @@
-# Validation — October 22, 2026
+# Physical-device validation
 
-## Completed
+The build results below are historical (October 22, 2026) and do not establish that the current checkout builds or works on a phone. Use the acceptance checklist below for the exact build you plan to use.
+
+## Historical local checks
 
 - Xcode 27.1: unsigned physical-iPhone Debug and Release builds succeeded.
 - Version 0.1.1: unsigned physical-iPhone Release build and packaged background-mode declaration checked.
@@ -21,7 +23,7 @@ No physical device test has been performed for Mobile Ghost. Upstream compatibil
    - Force-quit separately; do not expect background refresh to survive.
 6. Disable VPN: confirm a failed operation does not claim successful progress or restoration. Reconnect, retry and restore.
 7. Quit during a fixed session, reopen and restore from the recovery record.
-8. Schedule a departure with the app foregrounded; separately verify leaving the app cancels it.
+8. Arm a departure in the foreground, then separately test app switching and screen lock. Record whether it starts within the documented 60-second grace window. Confirm a missed departure stays missed and is not replayed after relaunch.
 9. Check search, road routing and nearby bus stops with live providers.
 
 Command acknowledgement does not prove another app's location. Check actual device behavior before relying on the app.
